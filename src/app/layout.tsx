@@ -19,7 +19,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${dela.variable} ${golos.variable}`}>
       <body>
-        <p className="margen bg-tinta py-2 text-sm text-papel">Concepto con datos de ejemplo. Los eventos y DJs son inventados.</p>
         <ProveedorSonido>
           <Barra />
           <main>{children}</main>
@@ -28,7 +27,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <span>Bocamina, agenda techno de Bolivia</span>
           <span>
             Desarrollado por{" "}
-            <a href="https://portfolio-alpha-ivory-54.vercel.app" className="inline-block py-2.5 font-bold underline hover:text-rosa">
+            <a href="https://mandragoradev.com" className="inline-block py-2.5 font-bold underline hover:text-rosa">
               MandragoraDev
             </a>
           </span>

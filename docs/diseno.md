@@ -2,7 +2,7 @@
 
 Aprobado por Gustavo el 2026-12-29 a partir de `mockup/index.html`.
 
-**Qué es:** concepto de agenda techno de Bolivia para el portafolio. Todos los eventos y DJs son inventados y la web lo dice.
+**Qué es:** concepto de agenda techno de Bolivia para el portafolio. Todos los eventos y DJs son inventados; se aclara en los botones que saldrían a otra web.
 
 **Entra**
 - Agenda con filtro por ciudad, página de evento y perfil de DJ, enlazados entre sí.

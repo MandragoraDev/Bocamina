@@ -18,4 +18,4 @@ npm run dev
 
 Pruebas: `npm test`, `npm run types`, `npm run lint`.
 
-Desarrollado por [MandragoraDev](https://portfolio-alpha-ivory-54.vercel.app).
+Desarrollado por [MandragoraDev](https://mandragoradev.com).
