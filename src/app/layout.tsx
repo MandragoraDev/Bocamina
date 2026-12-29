@@ -4,7 +4,7 @@ import { Barra } from "@/componentes/barra";
 import { ProveedorSonido } from "@/componentes/sonido";
 import "./globals.css";
 
-const dela = Dela_Gothic_One({ weight: "400", subsets: ["latin"], variable: "--font-dela" });
+const dela = Dela_Gothic_One({ weight: "400", subsets: ["latin", "cyrillic"], variable: "--font-dela" });
 const golos = Golos_Text({ subsets: ["latin"], variable: "--font-golos" });
 
 const descripcion = "Agenda techno de Bolivia: próximas fechas, lugares secretos y DJs emergentes. Concepto con datos de ejemplo.";

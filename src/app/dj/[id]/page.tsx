@@ -26,7 +26,7 @@ export default async function PaginaDj({ params }: Props) {
   return (
     <Ficha
       volver={{ href: "/djs", texto: "Ver todos los DJs" }}
-      imagen={<Flyer id={`dj-${dj.id}`} paleta={dj.paleta} className="size-full" />}
+      imagen={<Flyer id={`dj-${dj.id}`} paleta={dj.paleta} velocidad={0.45} className="size-full" />}
     >
       <Titular>{dj.nombre}</Titular>
       <p className="font-bold">

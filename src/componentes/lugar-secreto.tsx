@@ -46,7 +46,7 @@ export function LugarSecreto({ eventoId, cuando, inicial }: Props) {
   }, [lugar, limite, consultar]);
 
   return (
-    <div className="corte-secreto oscuro mt-6 bg-tinta px-5 pt-[22px] pb-[26px] text-papel" aria-live="polite">
+    <div className="corte-secreto mt-6 bg-tinta px-5 pt-[22px] pb-[26px] text-papel" aria-live="polite">
       {lugar ? (
         <>
           <h2 className="mb-2 text-2xl">Ya se puede llegar</h2>

@@ -29,7 +29,7 @@ export function ListaEnlaces({ items }: { items: { href: string; nombre: string;
       {items.map(({ href, nombre, detalle }) => (
         <li key={href}>
           <Link href={href} className="group flex items-baseline justify-between gap-3.5 border-b-2 border-hormigon-oscuro py-3.5">
-            <b className="font-titulo text-2xl leading-[1.1] font-normal group-hover:text-azul">{nombre}</b>
+            <b className="font-titulo text-2xl leading-[1.1] font-normal group-hover:text-acento">{nombre}</b>
             <span className="text-right text-tinta-suave">{detalle}</span>
           </Link>
         </li>

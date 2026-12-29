@@ -1,9 +1,13 @@
 import Link from "next/link";
+import { Cinta } from "@/componentes/cinta";
 import { Flyer } from "@/componentes/flyer";
+import { Hormigon, Luces } from "@/componentes/hormigon";
+import { Multitud } from "@/componentes/multitud";
+import { BotonRave } from "@/componentes/sonido";
 import { Tunel } from "@/componentes/tunel";
 import { buscarDj } from "@/datos/djs";
 import { CIUDADES, proximosEventos } from "@/datos/eventos";
-import { diaNumero, diaSemana, fechaLarga, hoyBolivia, mes } from "@/lib/fechas";
+import { diaNumero, diaSemana, fechaCorta, fechaLarga, hoyBolivia } from "@/lib/fechas";
 
 export default async function Agenda({ searchParams }: { searchParams: Promise<{ ciudad?: string | string[] }> }) {
   const { ciudad } = await searchParams;
@@ -19,19 +23,31 @@ export default async function Agenda({ searchParams }: { searchParams: Promise<{
     <>
       <header className="portada">
         <div className="portada-tunel">
-          <Tunel semilla="bocamina7" paleta="azurita" capas={15} estirar />
+          <Tunel semilla="bocamina7" paleta="azurita" capas={17} velocidad={0.9} estirar />
+          <Hormigon />
+          <div className="penumbra" />
+          <Luces semilla="bocamina7" />
         </div>
+        <Multitud />
         <h1>Bocamina</h1>
-        <Link
-          href={`/evento/${proximo.id}`}
-          className="corte-aviso absolute top-[18px] left-(--margen) bg-hormigon px-[18px] pt-3 pb-3.5 leading-[1.3] font-medium lg:top-[34px] lg:px-[26px] lg:pt-[18px] lg:pb-5"
-        >
-          Próxima fecha: {proximo.fecha === hoy ? "esta noche" : fechaLarga(proximo.fecha)}
-          <b className="block font-titulo text-[22px] leading-[1.15] font-normal lg:text-3xl">
-            {proximo.nombre}, {proximo.ciudad}
-          </b>
-        </Link>
+        <div className="absolute top-[18px] left-(--margen) z-2 grid justify-items-start gap-3 lg:top-[34px]">
+          <Link
+            href={`/evento/${proximo.id}`}
+            className="corte-aviso bg-cal text-noche px-[18px] pt-3 pb-3.5 leading-[1.3] font-medium lg:px-[26px] lg:pt-[18px] lg:pb-5"
+          >
+            Próxima fecha: {proximo.fecha === hoy ? "esta noche" : fechaLarga(proximo.fecha)}
+            <b className="block font-titulo text-[22px] leading-[1.15] font-normal lg:text-3xl">
+              {proximo.nombre}, {proximo.ciudad}
+            </b>
+          </Link>
+          <BotonRave />
+        </div>
       </header>
+
+      <div className="cintas">
+        <Cinta className="bg-rosa text-noche" sentido={-1} textos={["ТЕХНО", "БОЛИВИЯ", "ПОД ЗЕМЛЁЙ", "РЕЙВ"]} />
+        <Cinta className="bg-azul text-blanco" textos={eventos.map((e) => `${fechaCorta(e.fecha)} ${e.nombre} ${e.ciudad}`)} />
+      </div>
 
       <section className="margen pt-7 pb-14">
         <h2 className="text-[clamp(30px,4vw,52px)]">Agenda techno de Bolivia</h2>
@@ -49,15 +65,21 @@ export default async function Agenda({ searchParams }: { searchParams: Promise<{
           ))}
         </nav>
         <ul className="agenda grid grid-cols-[minmax(0,1fr)] gap-10 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-12 lg:grid-cols-3 lg:max-ancha:[&>li:nth-child(3n+2)]:mt-16 ancha:grid-cols-4 ancha:[&>li:nth-child(even)]:mt-[72px] ultra:grid-cols-6">
-          {lista.map((e) => (
+          {lista.map((e, i) => (
             <li key={e.id}>
               <Link href={`/evento/${e.id}`} className="block">
-                <Flyer id={e.id} paleta={e.paleta} titulo={e.nombre} className="aspect-5/4 sm:aspect-4/5" />
-                <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3.5 pt-3">
-                  <span className="font-titulo text-[58px] leading-[0.9] tracking-[-0.05em]">{diaNumero(e.fecha)}</span>
+                <Flyer
+                  id={e.id}
+                  paleta={e.paleta}
+                  titulo={e.nombre}
+                  dia={diaNumero(e.fecha)}
+                  forma={i % 3}
+                  className="aspect-5/4 sm:aspect-4/5"
+                />
+                <div className="pt-3">
                   <div>
-                    <p className="font-bold">
-                      de {mes(e.fecha)}, {e.fecha === hoy ? "esta noche" : diaSemana(e.fecha)}
+                    <p className="font-bold first-letter:uppercase">
+                      {e.fecha === hoy ? "esta noche" : diaSemana(e.fecha)}, {fechaCorta(e.fecha)}
                     </p>
                     <p>{e.ciudad}</p>
                     <p>{e.djs.map((id) => buscarDj(id)?.nombre).join(", ")}</p>

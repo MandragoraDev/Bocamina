@@ -7,18 +7,35 @@ type Props = {
   id: string;
   paleta: Paleta;
   titulo?: string;
+  /** Fecha en grande, para los carteles de la agenda. */
+  dia?: string;
+  /** Composición del cartel: 0 abajo, 1 arriba, 2 vertical. */
+  forma?: number;
+  velocidad?: number;
   capas?: number;
   className?: string;
   style?: React.CSSProperties;
 };
 
-export function Flyer({ id, paleta, titulo, capas, className = "", style }: Props) {
+/** La palabra más larga cabe en el ancho; en vertical, el nombre entero cabe en el alto. */
+function tamano(titulo: string, forma: number) {
+  const palabra = Math.max(...titulo.split(" ").map((p) => p.length));
+  const tope = forma === 2 ? `${(88 / (titulo.length * 0.66)).toFixed(1)}cqh` : `${(90 / (palabra * 0.76)).toFixed(1)}cqw`;
+  return `min(84px, 17cqw, ${tope})`;
+}
+
+export function Flyer({ id, paleta, titulo, dia, forma = 0, velocidad, capas, className = "", style }: Props) {
   return (
     <ViewTransition name={`flyer-${id}`} share="flyer" default="none">
-      <div className={`relative overflow-hidden bg-tinta ${className}`} style={style}>
-        <Tunel semilla={id} paleta={paleta} capas={capas} />
+      <div className={`relative overflow-hidden bg-noche [container-type:size] ${className}`} style={style}>
+        <Tunel semilla={id} paleta={paleta} capas={capas} velocidad={velocidad} />
+        {dia && <span className={`cartel-dia cartel-dia-${forma}`}>{dia}</span>}
         {titulo && (
-          <strong className="titulo-flyer text-[clamp(34px,10.5vw,60px)] font-normal sm:text-[clamp(34px,5vw,60px)] ancha:text-[min(3vw,84px)] ultra:text-[min(2.1vw,72px)]">
+          <strong
+            data-texto={titulo}
+            style={{ fontSize: tamano(titulo, forma) }}
+            className={`titulo-flyer cartel-${forma} font-normal`}
+          >
             {titulo}
           </strong>
         )}

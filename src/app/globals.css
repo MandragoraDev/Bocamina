@@ -11,6 +11,11 @@
   --color-azul: #1b2fd0;
   --color-azul-hondo: #101f9c;
   --color-rosa: #ff7aa8;
+  /* Fijos: no cambian al apagar la luz. */
+  --color-noche: #15140f;
+  --color-cal: #f1efe6;
+  --color-blanco: #ffffff;
+  --color-acento: var(--acento);
   --font-sans: var(--font-golos), system-ui, sans-serif;
   --font-titulo: var(--font-dela), "Arial Black", sans-serif;
   --breakpoint-ancha: 118.75rem;
@@ -20,7 +25,21 @@
 @layer base {
   :root {
     --margen: max(4vw, 16px);
+    --acento: #1b2fd0;
+    --junta: #15140f17;
     color-scheme: light;
+  }
+  /* Modo rave: el hormigón se apaga y la tinta se vuelve luz. */
+  .rave {
+    --color-hormigon: #15140f;
+    --color-hormigon-claro: #26241d;
+    --color-hormigon-oscuro: #4a473d;
+    --color-tinta: #dedcd3;
+    --color-tinta-suave: #b3b0a4;
+    --color-papel: #15140f;
+    --acento: #ff7aa8;
+    --junta: #ffffff14;
+    color-scheme: dark;
   }
   html {
     scroll-padding-top: 80px;
@@ -28,6 +47,13 @@
   body {
     @apply flex min-h-svh flex-col bg-hormigon font-sans text-[17px] leading-normal text-tinta ancha:text-[19px];
     overflow-x: clip;
+    transition: background-color 0.35s, color 0.35s;
+    /* Paneles de encofrado: juntas y agujeros de los pernos. */
+    background-image:
+      radial-gradient(circle at 24px 24px, var(--junta) 5px, transparent 5.5px),
+      radial-gradient(circle at 276px 24px, var(--junta) 5px, transparent 5.5px),
+      linear-gradient(90deg, var(--junta) 2px, transparent 2px), linear-gradient(var(--junta) 2px, transparent 2px);
+    background-size: 300px 220px;
   }
   h1,
   h2,
@@ -38,11 +64,19 @@
     cursor: pointer;
   }
   :focus-visible {
-    outline: 3px solid var(--color-azul);
+    outline: 3px solid var(--acento);
     outline-offset: 3px;
   }
   .oscuro :focus-visible {
     outline-color: var(--color-rosa);
+  }
+  .rave .oscuro {
+    --color-tinta: #080806;
+    --color-papel: #f1efe6;
+    --color-hormigon: #ff7aa8;
+  }
+  .corte-secreto :focus-visible {
+    outline-color: currentColor;
   }
   h1:focus,
   h2:focus {
@@ -55,26 +89,42 @@
     padding-inline: var(--margen);
   }
 
-  /* Portada: el suelo de hormigón corta el túnel y sostiene el nombre. */
+  /* Portada: la multitud negra corta el túnel y sostiene el nombre. */
   .portada {
     --letra: min(16.4vw, 21svh);
     position: relative;
-    height: min(72svh, 900px);
-    min-height: 430px;
+    height: min(82svh, 1000px);
+    min-height: 520px;
     overflow: hidden;
+    background: var(--color-noche);
   }
-  .portada::after {
-    content: "";
+  /* Con la luz apagada, solo brilla el fondo. */
+  .penumbra {
     position: absolute;
-    inset: auto 0 0;
-    height: calc(var(--letra) * 0.98 + 26px);
-    background: var(--color-hormigon);
-    clip-path: polygon(0 16%, 11% 5%, 24% 13%, 38% 2%, 55% 11%, 69% 4%, 83% 14%, 100% 0, 100% 100%, 0 100%);
+    inset: 0;
+    background: radial-gradient(ellipse at 58% 42%, transparent 8%, #07071cb8 48%, #050510f2 88%);
+    opacity: 0;
+    transition: opacity 0.7s;
+  }
+  .rave .penumbra {
+    opacity: 1;
+  }
+
+  .multitud {
+    --alto: clamp(150px, 25svh, 270px);
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--letra) * 0.86);
+    height: var(--alto);
+    width: calc(var(--alto) * 16.25);
+    max-width: none;
+    transform: translateX(-50%);
+    overflow: visible;
   }
   .portada-tunel {
     position: absolute;
     inset: 0 0 auto;
-    height: calc(100% - var(--letra) * 0.8);
+    height: calc(100% - var(--letra) * 0.9);
   }
   .portada h1 {
     position: absolute;
@@ -84,17 +134,114 @@
     font-size: var(--letra);
     line-height: 0.86;
     letter-spacing: -0.045em;
+    color: #d9d7cf;
+  }
+
+  .cintas {
+    position: relative;
+    z-index: 2;
+    margin-block: -14px 10px;
+    overflow-x: clip;
+  }
+  .cinta {
+    width: 104%;
+    margin-left: -2%;
+    overflow: hidden;
+    padding-block: 9px;
+    font-family: var(--font-titulo);
+    font-size: clamp(18px, 1.9vw, 38px);
+    line-height: 1.2;
+    transform: rotate(-0.8deg);
+  }
+  .cinta + .cinta {
+    margin-top: calc(1vw - 8px);
+    transform: rotate(0.5deg);
+  }
+  .piedra {
+    width: 0.62em;
+    height: 0.62em;
+    margin-inline: 0.7em;
+    background: currentColor;
+    clip-path: polygon(12% 20%, 58% 0, 100% 34%, 84% 92%, 30% 100%, 0 62%);
   }
 
   .titulo-flyer {
     position: absolute;
-    inset: auto 14px 14px;
+    left: 14px;
+    right: 14px;
     font-family: var(--font-titulo);
     line-height: 0.92;
     letter-spacing: -0.03em;
     overflow-wrap: break-word;
     color: #fff;
     text-shadow: 0 2px 0 #0007, 0 0 26px #0009;
+  }
+
+  .cartel-0 {
+    bottom: 14px;
+  }
+  .cartel-1 {
+    top: 14px;
+  }
+  .cartel-2 {
+    right: auto;
+    bottom: 14px;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    white-space: nowrap;
+  }
+  /* Corte de señal al pasar el mouse: dos franjas del título se corren. */
+  .titulo-flyer::before,
+  .titulo-flyer::after {
+    content: attr(data-texto);
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    text-shadow: none;
+  }
+  .titulo-flyer::before {
+    color: var(--color-rosa);
+    clip-path: inset(18% 0 55% 0);
+  }
+  .titulo-flyer::after {
+    color: #38d0b4;
+    clip-path: inset(58% 0 16% 0);
+  }
+  a:hover .titulo-flyer::before,
+  a:focus-visible .titulo-flyer::before {
+    animation: corte 0.42s steps(3) 2;
+  }
+  a:hover .titulo-flyer::after,
+  a:focus-visible .titulo-flyer::after {
+    animation: corte 0.42s steps(3) 2 reverse;
+  }
+  .cartel-dia {
+    position: absolute;
+    z-index: 1;
+    background: var(--color-noche);
+    color: #d9d7cf;
+    font-family: var(--font-titulo);
+    font-size: clamp(56px, 7cqi + 40px, 110px);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+  }
+  .cartel-dia-0 {
+    top: 0;
+    left: 0;
+    padding: 14px 46px 26px 14px;
+    clip-path: polygon(0 0, 100% 0, 76% 82%, 0 100%);
+  }
+  .cartel-dia-1 {
+    right: 0;
+    bottom: 0;
+    padding: 30px 14px 14px 50px;
+    clip-path: polygon(26% 14%, 100% 0, 100% 100%, 0 100%);
+  }
+  .cartel-dia-2 {
+    top: 0;
+    right: 0;
+    padding: 14px 14px 30px 46px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 22% 78%);
   }
 
   .corte-aviso {
@@ -111,13 +258,27 @@
     @apply min-h-[50px] w-full rounded-none border-2 border-tinta bg-hormigon-claro p-3;
   }
   .boton {
-    @apply mt-6 block w-full bg-azul px-[22px] py-[18px] text-left font-titulo text-xl leading-tight text-papel hover:bg-azul-hondo;
+    @apply mt-6 block w-full bg-azul px-[22px] py-[18px] text-left font-titulo text-xl leading-tight text-blanco hover:bg-azul-hondo;
   }
 }
 
 @media (min-width: 64rem) {
   .portada {
-    height: min(76svh, 1000px);
+    height: min(86svh, 1200px);
+  }
+}
+@keyframes corte {
+  0% {
+    opacity: 1;
+    transform: translateX(-9px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(12px);
+  }
+  100% {
+    opacity: 0;
+    transform: none;
   }
 }
 
@@ -130,6 +291,10 @@
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @media (prefers-reduced-motion: reduce) {
+  .titulo-flyer::before,
+  .titulo-flyer::after {
+    display: none;
+  }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {

@@ -23,7 +23,7 @@ export function Formulario({ hoy }: { hoy: string }) {
       imagen={
         <div className="relative size-full overflow-hidden bg-tinta">
           <Tunel semilla={titulo} paleta={NOMBRES[titulo.length % NOMBRES.length]} />
-          <strong className="titulo-flyer text-[clamp(38px,5vw,110px)] font-normal">{titulo}</strong>
+          <strong className="titulo-flyer cartel-0 text-[clamp(38px,5vw,110px)] font-normal">{titulo}</strong>
         </div>
       }
     >
@@ -88,7 +88,7 @@ export function Formulario({ hoy }: { hoy: string }) {
               <input className="campo" name="enlace" type="url" placeholder="https://" />
             </label>
             <label className="grid grid-cols-[28px_minmax(0,1fr)] gap-3">
-              <input className="size-[26px] accent-azul" name="secreto" type="checkbox" />
+              <input className="size-[26px] accent-acento" name="secreto" type="checkbox" />
               Mantener el lugar en secreto y revelarlo horas antes
             </label>
             <button className="boton">Enviar a revisión</button>

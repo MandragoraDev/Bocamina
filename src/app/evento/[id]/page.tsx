@@ -40,7 +40,7 @@ export default async function PaginaEvento(props: Props) {
   ];
 
   return (
-    <Ficha volver={{ href: "/", texto: "Volver a la agenda" }} imagen={<Flyer id={evento.id} paleta={evento.paleta} className="size-full" />}>
+    <Ficha volver={{ href: "/", texto: "Volver a la agenda" }} imagen={<Flyer id={evento.id} paleta={evento.paleta} velocidad={0.45} className="size-full" />}>
       <Titular>{evento.nombre}</Titular>
       <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2">
         {datos.map(([nombre, valor]) => (

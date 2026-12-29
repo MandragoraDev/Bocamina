@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef } from "react";
-import { vigilar } from "@/lib/motor";
-import { cavarTunel, PALETAS, type Paleta } from "@/lib/tunel";
+import { animarTunel } from "@/lib/motor";
+import { cavarTunel, desvio, PALETAS, radio, type Paleta } from "@/lib/tunel";
 
-type Props = { semilla: string; paleta: Paleta; capas?: number; estirar?: boolean };
+type Props = { semilla: string; paleta: Paleta; capas?: number; estirar?: boolean; velocidad?: number };
 
-export function Tunel({ semilla, paleta, capas = 9, estirar }: Props) {
+export function Tunel({ semilla, paleta, capas = 11, estirar, velocidad = 0.22 }: Props) {
   const ref = useRef<SVGSVGElement>(null);
   const id = useId();
-  const anillos = useMemo(() => cavarTunel(semilla, paleta, capas), [semilla, paleta, capas]);
+  const { cx, cy, anillos } = useMemo(() => cavarTunel(semilla, paleta, capas), [semilla, paleta, capas]);
 
-  // Se vuelve a registrar cuando cambian las capas para no mover nodos viejos.
-  useEffect(() => (ref.current ? vigilar(ref.current) : undefined), [anillos]);
+  // Depende de los anillos: si cambian, hay que soltar los nodos viejos.
+  useEffect(() => (ref.current ? animarTunel(ref.current, cx, cy, velocidad) : undefined), [anillos, cx, cy, velocidad]);
 
   return (
     <svg
@@ -32,17 +32,18 @@ export function Tunel({ semilla, paleta, capas = 9, estirar }: Props) {
         ))}
       </defs>
       <rect x="-50" y="-50" width="200" height="200" fill={PALETAS[paleta][0]} />
-      {anillos.map(({ t, x, y, puntos }, i) => (
-        <polygon
-          key={`${semilla}-${i}`}
-          data-t={t}
-          data-x={x}
-          data-y={y}
-          transform={`translate(${x} ${y})`}
-          fill={`url(#${id}-${i})`}
-          points={puntos}
-        />
-      ))}
+      {anillos.map(({ puntos }, i) => {
+        const cerca = capas - 0.5 - i;
+        const lejos = desvio(cerca, capas);
+        return (
+          <polygon
+            key={`${semilla}-${paleta}-${i}`}
+            transform={`translate(${(50 + cx * lejos).toFixed(2)} ${(50 + cy * lejos).toFixed(2)}) scale(${radio(cerca, capas).toFixed(3)})`}
+            fill={`url(#${id}-${i})`}
+            points={puntos}
+          />
+        );
+      })}
     </svg>
   );
 }

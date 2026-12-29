@@ -1,15 +1,18 @@
 "use client";
 
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { encenderFiesta, marcarTempo } from "@/lib/motor";
 import { crearRitmo } from "@/lib/ritmo";
 
 type Pista = { id: string; dj: string; set: string; bpm: number };
-type Sonido = { actual: Pista | null; alternar: (pista: Pista) => void };
+type Sonido = { actual: Pista | null; rave: boolean; alternar: (pista: Pista) => void; alternarRave: () => void };
 
-const Contexto = createContext<Sonido>({ actual: null, alternar: () => {} });
+const Contexto = createContext<Sonido>({ actual: null, rave: false, alternar: () => {}, alternarRave: () => {} });
+const CASA: Pista = { id: "bocamina", dj: "Bocamina", set: "Bajo tierra", bpm: 134 };
 
 export function ProveedorSonido({ children }: { children: React.ReactNode }) {
   const [actual, setActual] = useState<Pista | null>(null);
+  const [rave, setRave] = useState(false);
   const parar = useRef<(() => void) | null>(null);
 
   const detener = useCallback(() => {
@@ -18,35 +21,68 @@ export function ProveedorSonido({ children }: { children: React.ReactNode }) {
     setActual(null);
   }, []);
 
-  const alternar = useCallback(
+  const tocar = useCallback(
     (pista: Pista) => {
-      const repetida = actual?.id === pista.id;
       detener();
-      if (repetida) return;
+      marcarTempo(pista.bpm);
       parar.current = crearRitmo(pista.id, pista.bpm);
       setActual(pista);
     },
-    [actual, detener],
+    [detener],
   );
+
+  const alternar = useCallback((pista: Pista) => (actual?.id === pista.id ? detener() : tocar(pista)), [actual, detener, tocar]);
+
+  // Al entrar se respeta el set que ya esté sonando; al salir, vuelve la luz y el silencio.
+  const alternarRave = useCallback(() => {
+    if (rave) detener();
+    else if (!actual) tocar(CASA);
+    setRave(!rave);
+  }, [rave, actual, detener, tocar]);
 
   useEffect(() => () => parar.current?.(), []);
 
-  const valor = useMemo(() => ({ actual, alternar }), [actual, alternar]);
+  useEffect(() => {
+    document.documentElement.classList.toggle("rave", rave);
+    encenderFiesta(rave);
+  }, [rave]);
+
+  const valor = useMemo(() => ({ actual, rave, alternar, alternarRave }), [actual, rave, alternar, alternarRave]);
 
   return (
     <Contexto value={valor}>
       {children}
-      {actual && (
-        <div className="margen fixed inset-x-0 bottom-[58px] z-10 flex items-center justify-between gap-3 bg-rosa py-1.5 lg:inset-x-auto lg:right-(--margen) lg:bottom-5 lg:gap-7 lg:px-5">
-          <span role="status">
-            {actual.dj}: {actual.set}
+      {(actual || rave) && (
+        <div className="margen fixed inset-x-0 bottom-[58px] z-10 flex items-center justify-between gap-3 bg-rosa py-1.5 text-noche lg:inset-x-auto lg:right-(--margen) lg:bottom-5 lg:gap-7 lg:px-5">
+          <span role="status">{actual ? `${actual.dj}: ${actual.set}` : "En silencio"}</span>
+          <span className="flex shrink-0 gap-5">
+            {actual && (
+              <button onClick={detener} className="min-h-11 font-bold underline">
+                Detener
+              </button>
+            )}
+            {rave && (
+              <button onClick={alternarRave} className="min-h-11 font-bold underline">
+                Prender la luz
+              </button>
+            )}
           </span>
-          <button onClick={detener} className="min-h-11 font-bold underline">
-            Detener
-          </button>
         </div>
       )}
     </Contexto>
+  );
+}
+
+export function BotonRave() {
+  const { rave, alternarRave } = use(Contexto);
+  return (
+    <button
+      onClick={alternarRave}
+      aria-pressed={rave}
+      className="corte-aviso bg-rosa px-6 pt-3.5 pb-4 font-titulo text-xl leading-tight text-noche transition-transform hover:-rotate-2 hover:scale-105 lg:text-2xl"
+    >
+      {rave ? "Prender la luz" : "Entrar al rave"}
+    </button>
   );
 }
 
