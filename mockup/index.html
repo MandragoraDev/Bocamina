@@ -10,7 +10,7 @@
 :root{--slab:#bdbbb3;--slab2:#aaa89f;--ink:#15140f;--soft:#3f3d35;--blue:#1b2fd0;--pink:#ff7aa8;--g:max(4vw,16px);--big:"Dela Gothic One","Arial Black",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
-body{color-scheme:light;margin:0;background:var(--slab);color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+body{color-scheme:light;margin:0;background:var(--slab);color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
 h1,h2,h3,p,ul{margin:0;padding:0}
 ul{list-style:none}
 h1,h2,h3{font-family:var(--big);font-weight:400;line-height:1.04;text-wrap:balance}
@@ -84,6 +84,11 @@ button{cursor:pointer}
 .djs .fly{aspect-ratio:1;clip-path:var(--cut)}
 .djs h2{font-size:clamp(20px,5.6vw,32px);margin-top:10px}
 
+/* firma */
+footer{margin-top:auto;background:var(--ink);color:#f1efe6;padding:26px var(--g) 84px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px;align-items:center}
+footer a{display:inline-block;padding:10px 0;font-weight:700}
+footer a:hover{color:var(--pink)}
+
 /* formulario */
 form{display:grid;gap:18px;max-width:620px}
 label{display:grid;gap:6px;font-weight:500}
@@ -95,7 +100,6 @@ label.chk{grid-template-columns:28px minmax(0,1fr);align-items:start;gap:12px}
 
 @media(min-width:600px){.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px}.list .fly{aspect-ratio:4/5}.fly strong{font-size:clamp(34px,5vw,60px)}.djs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:900px){
- body{padding-bottom:0}
  .bar{position:sticky;inset:0 0 auto;padding:0 var(--g);align-items:stretch}
  .bar a{flex:none;padding:17px 22px}.bar a.logo{display:block;margin-right:auto;padding-left:0}.bar a.logo[aria-current]{background:none;color:inherit}
  .play{inset:auto var(--g) 20px auto;gap:28px;padding:6px 20px}
@@ -107,6 +111,7 @@ label.chk{grid-template-columns:28px minmax(0,1fr);align-items:start;gap:12px}
  .sheet>.fly{position:sticky;top:84px;height:min(calc(100svh - 110px),1100px);width:100%;aspect-ratio:auto}
  .sheet>.fly strong{font-size:clamp(48px,5vw,110px)}
  .info{max-width:820px}
+ footer{padding-bottom:26px}
  .toast{bottom:30px}
 }
 @media(min-width:1900px){body{font-size:19px}.list{grid-template-columns:repeat(4,minmax(0,1fr))}.list li:nth-child(n){margin-top:0}.list li:nth-child(even){margin-top:72px}.djs{grid-template-columns:repeat(6,minmax(0,1fr))}.fly strong{font-size:min(3vw,84px)}.djs h2{font-size:28px}}
@@ -142,6 +147,7 @@ label.chk{grid-template-columns:28px minmax(0,1fr);align-items:start;gap:12px}
     </div>
   </div>
 </section>
+<footer><span>Bocamina, agenda techno de Bolivia</span><span>Desarrollado por <a href="https://portfolio-alpha-ivory-54.vercel.app">MandragoraDev</a></span></footer>
 <div class="play" id="player" hidden><span id="now"></span><button id="stop">Detener</button></div>
 <div class="toast" id="toast" role="status"></div>
 
